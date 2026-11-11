@@ -324,7 +324,7 @@ function overlayLayer(F, th, opacity, heat) {
   const { T, href } = ORIGINAL;
   const k = F.S / T.s;
   let s = el('image', {
-    href, x: 0, y: 0, width: 1024, height: 1024, opacity,
+    href, 'xlink:href': href, x: 0, y: 0, width: 1024, height: 1024, opacity,
     transform: `translate(${fmt(F.ox - T.ox * k)} ${fmt(F.oy - T.oy * k)}) scale(${fmt(k, 6)})`,
   });
   s += cons().model.shapes.map((sh) => el('path', { d: pathD(sh.segs, F), fill: 'none', stroke: th.accent, 'stroke-width': 1.1 })).join('');
@@ -368,7 +368,7 @@ function detailLayer(F, th, layers, o) {
     const cu = col.u0 + 0.35 + R, ch = top - cellH / 2;
     const k = R / d.r;
     const Fi = makeFrame(F.S * k, F.X(cu) - d.c.x * F.S * k, F.Y(ch) + d.c.y * F.S * k);
-    const clipId = `细节裁切${d.id}`;
+    const clipId = `clip-detail-${d.id}`;
     defs += el('clipPath', { id: clipId }, ci(F.P(pt(cu, ch)), F.L(R)));
     const box = { u0: d.c.x - d.r - 0.05, u1: d.c.x + d.r + 0.05, h0: d.c.y - d.r - 0.05, h1: d.c.y + d.r + 0.05 };
     let inner = el('rect', { x: F.X(cu - R), y: F.Y(ch + R), width: F.L(2 * R), height: F.L(2 * R), fill: th.detailBg });
@@ -430,8 +430,20 @@ function titleBlock(F, th, title, subtitle) {
   return g('标题', s);
 }
 
-export function svgDoc(W, H, body) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${fmt(W)}" height="${fmt(H)}" viewBox="0 0 ${fmt(W)} ${fmt(H)}">${body}</svg>`;
+/** 同一文档内 id 唯一：重复出现的图层名依次加后缀（被引用的 clipPath id 本身唯一，不受影响）。 */
+function uniqueIds(body) {
+  const seen = new Map();
+  return body.replace(/ id="([^"]*)"/g, (m, id) => {
+    const n = (seen.get(id) || 0) + 1;
+    seen.set(id, n);
+    return n === 1 ? m : ` id="${id}-${n}"`;
+  });
+}
+
+export function svgDoc(W, H, raw) {
+  const body = uniqueIds(raw);
+  const xlink = body.includes('xlink:href') ? ' xmlns:xlink="http://www.w3.org/1999/xlink"' : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg"${xlink} width="${fmt(W)}" height="${fmt(H)}" viewBox="0 0 ${fmt(W)} ${fmt(H)}">${body}</svg>`;
 }
 
 // ---------------- 分步构建 ----------------
@@ -524,7 +536,7 @@ export function stepsSheetSVG() {
     const x0 = (i % cols) * cellW + pad, y0 = head + Math.floor(i / cols) * cellH;
     body += el('rect', { x: x0, y: y0, width: inner, height: cellH - 24, rx: 14, fill: '#FFFFFF', stroke: '#DDE3E8' });
     const F = makeFrame(Sx, x0 - A.u0 * Sx, y0 + A.h1 * Sx);
-    const clipId = `分步裁切${st.n}`;
+    const clipId = `clip-step-${st.n}`;
     defs += el('clipPath', { id: clipId }, el('rect', { x: x0, y: y0, width: inner, height: drawH, rx: 14 }));
     body += el('g', { id: `第${st.n}步`, 'clip-path': `url(#${clipId})` }, stepContent(F, th, st.n, A));
     const ty = y0 + drawH + 40;
@@ -572,9 +584,9 @@ export function boardSVG() {
   left += g('标注', circleLabels(Fb, th, { filter: (c) => ['lobe', 'g', 'taper', 'cut'].includes(c.group), size: 15 }));
   left += chainLayer(Fb, th, { ...C.chains.find((c) => c.id === 'W'), at: -1.25 });
   left += chainLayer(Fb, th, { ...C.chains.find((c) => c.id === 'H'), at: C.bb.x1 + 1.05 });
-  const clip = el('clipPath', { id: '展示板构建区' }, el('rect', { x: 600 + area.u0 * Sb, y: top, width: (area.u1 - area.u0) * Sb, height: clipH, rx: 12 }));
+  const clip = el('clipPath', { id: 'clip-board' }, el('rect', { x: 600 + area.u0 * Sb, y: top, width: (area.u1 - area.u0) * Sb, height: clipH, rx: 12 }));
   body += el('rect', { x: 600 + area.u0 * Sb, y: top, width: (area.u1 - area.u0) * Sb, height: clipH, rx: 12, fill: '#FFFFFF' });
-  body += el('defs', {}, clip) + el('g', { id: '构建图', 'clip-path': 'url(#展示板构建区)' }, left);
+  body += el('defs', {}, clip) + el('g', { id: '构建图', 'clip-path': 'url(#clip-board)' }, left);
   const ky = top + clipH + 70;
   body += text(80, ky, '构建要点', { size: 24, anchor: 'start', fill: th.ink, weight: 700 });
   const points = [
