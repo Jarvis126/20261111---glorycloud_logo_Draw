@@ -4,7 +4,7 @@
 
 所有图形都由 `src/model.js` 里的参数计算生成，没有描摹位图。网页上看到的画面和下载得到的文件来自同一个 SVG 字符串，两者完全一致。
 
-基于这套几何制作的 Logo 辅助线生长动画（展会宣传片结尾用）在另一个仓库 [202611-11-GloryCloud-logo](https://github.com/Jarvis126/202611-11-GloryCloud-logo)。
+基于这套几何制作的 Logo 辅助线生长动画（展会宣传片结尾用）在另一个仓库 [20261111-GloryCloud_logo_Animation](https://github.com/Jarvis126/20261111-GloryCloud_logo_Animation)。
 
 ![展示板：左侧构建图，右侧成品、色值与规格](dist/board@2x.png)
 
