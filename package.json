@@ -6,7 +6,7 @@
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Jarvis126/202611-11-GloryCloud-logo.git"
+    "url": "git+https://github.com/Jarvis126/glorycloud-logo-construction.git"
   },
   "engines": {
     "node": ">=18"
