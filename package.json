@@ -16,13 +16,10 @@
     "export": "node scripts/export.mjs",
     "dev": "node scripts/dev.mjs",
     "analyze": "node scripts/analyze.mjs",
-    "check": "node scripts/fit.mjs",
-    "video": "node scripts/render-video.mjs",
-    "package": "node scripts/package-animation.mjs"
+    "check": "node scripts/fit.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.25.0",
-    "mp4-muxer": "^5.2.2",
     "puppeteer-core": "^24.10.0"
   }
 }
