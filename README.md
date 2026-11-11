@@ -1,14 +1,24 @@
-# 云朵 G 标志 · 辅助线构建与规整化
+# GloryCloud 标志 · 辅助线构建与规整化
 
-这个项目用网格加正圆的方法重建云朵 G 标志：先测量原稿，再以 **x = 线宽** 为基本单位，把所有尺寸取整到 0.25x，用直线和正圆弧精确生成轮廓，最后输出一个可交互的构建网页和一组可编辑的 SVG / PNG 文件。
+用网格 + 正圆的方法重建 GloryCloud 的云朵 G 标志：先测量原稿，再以 **x = 线宽** 为基本单位，把所有尺寸取整到 0.25x，用直线和正圆弧精确生成轮廓，最后输出一个可交互的构建网页和一组可编辑的 SVG / PNG 文件。
 
 所有图形都由 `src/model.js` 里的参数计算生成，没有描摹位图。网页上看到的画面和下载得到的文件来自同一个 SVG 字符串，两者完全一致。
+
+![展示板：左侧构建图，右侧成品、色值与规格](dist/board@2x.png)
+
+## 快速查看
+
+不需要安装任何东西：下载或克隆仓库后，直接双击 [`dist/index.html`](dist/index.html) 即可离线打开交互网页（电脑和手机浏览器都可以）。现成的矢量文件和图片都在 [`dist/`](dist/) 目录。
+
+| 正圆法构建图 | 纯净 Logo |
+| --- | --- |
+| ![正圆法构建图](dist/construction-circles@2x.png) | ![纯净 Logo](dist/logo@2x.png) |
 
 ## 交付文件（`dist/`）
 
 | 文件 | 内容 |
 | --- | --- |
-| `index.html` | 单文件交互网页（CSS / JS / 数据全部内联，无外部依赖），双击即可离线打开，电脑和手机都能用 |
+| `index.html` | 单文件交互网页（CSS / JS / 数据全部内联，无外部依赖），双击即可离线打开 |
 | `logo.svg`、`logo@2x.png` | 纯净 Logo：4 条闭合路径，无描边、无位图，透明底 |
 | `construction-grid.svg / .png` | 网格法构建图：灰色 Logo + 网格 + 尺寸链 |
 | `construction-circles.svg / .png` | 正圆法构建图：彩色 Logo + 完整正圆 + 圆心切点 + φ 标注 + 尺寸链 + 细节放大 |
@@ -36,9 +46,11 @@ PNG 均为 2 倍分辨率。SVG 只使用 `path / circle / line / rect / text / 
 - 间隙与倒角：底带以 0.5x 等宽间隙绕开 G；左瓣与顶瓣交角统一 r 0.25x
 - 标准色：主色 `#1CB1C8`，辅色 `#34C724`
 
-与原稿的整体偏差：平均 2.7px、95% 的点在 6.9px 以内（原稿 1024px 画布，1x ≈ 77.8px），偏差较大的位置都列在修正清单里。
+与原稿的整体偏差：平均 2.7px、95% 的点在 6.9px 以内（原稿 1024px 画布，1x ≈ 77.8px），偏差较大的位置都列在网页的修正清单里。
 
-## 本地运行
+![分步构建](dist/steps@2x.png)
+
+## 本地开发
 
 需要 Node.js 18 以上。
 
@@ -47,14 +59,15 @@ npm install
 npm run build    # 生成 dist/index.html
 npm run export   # 生成 dist/ 下的全部独立 SVG / PNG（需要本机 Chrome，可用 CHROME_PATH 指定路径）
 npm run dev      # 本地预览 http://127.0.0.1:4317，修改 src/ 后自动重建
+npm run check    # 检查轮廓闭合与相切，并输出与原稿的分段偏差
 ```
 
-原稿测量需要 Python 3 和 `numpy pillow scikit-image`：
+原稿测量需要 Python 3：
 
 ```bash
+pip install -r tools/requirements.txt
 python3 tools/measure.py         # 提取原稿亚像素轮廓 → data/original.json
-node scripts/analyze.mjs         # 逐段拟合、线宽、间隙、角度与偏差 → data/analysis.json
-node scripts/fit.mjs             # 检查轮廓闭合、相切，并输出分段偏差
+npm run analyze                  # 逐段拟合、线宽、间隙、角度与偏差 → data/analysis.json
 ```
 
 ## 目录结构
@@ -69,8 +82,9 @@ src/
   analysis.js      原稿逐段拟合、线宽与间隙测量
   deviation.js     原稿与重建轮廓的配准和偏差
   app.js / app.css / index.html   交互网页
-scripts/           build / export / dev / analyze / fit
-tools/measure.py   原稿轮廓提取
+scripts/           build / export / dev / analyze / fit（check）
+tools/             原稿轮廓提取脚本与 Python 依赖
 data/              原稿轮廓与分析结果
+dist/              交付文件（由 npm run build / export 生成）
 assets/            原稿与风格参考图
 ```

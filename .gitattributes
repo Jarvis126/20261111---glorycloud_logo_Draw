@@ -1,0 +1,5 @@
+# dist/ 与 data/ 由脚本生成
+dist/** linguist-generated=true
+data/** linguist-generated=true
+*.png binary
+*.jpg binary

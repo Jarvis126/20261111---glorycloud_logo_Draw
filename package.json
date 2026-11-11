@@ -1,14 +1,22 @@
 {
-  "name": "cloud-g-logo-construction",
+  "name": "glorycloud-logo",
   "version": "1.0.0",
   "private": true,
-  "description": "云朵 G 标志的网格 + 正圆参数化重建、交互构建图与导出工具",
+  "description": "GloryCloud 云朵 G 标志的网格 + 正圆参数化重建、交互构建图与导出工具",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jarvis126/202611-11-GloryCloud-logo.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "export": "node scripts/export.mjs",
     "dev": "node scripts/dev.mjs",
-    "check": "node scripts/check.mjs"
+    "analyze": "node scripts/analyze.mjs",
+    "check": "node scripts/fit.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.25.0",
