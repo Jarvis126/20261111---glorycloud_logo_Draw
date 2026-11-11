@@ -1,0 +1,17 @@
+{
+  "name": "cloud-g-logo-construction",
+  "version": "1.0.0",
+  "private": true,
+  "description": "云朵 G 标志的网格 + 正圆参数化重建、交互构建图与导出工具",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "export": "node scripts/export.mjs",
+    "dev": "node scripts/dev.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "puppeteer-core": "^24.10.0"
+  }
+}
