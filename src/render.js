@@ -295,7 +295,7 @@ function moduleLegend(F, th, area) {
 }
 
 function scaleBar(F, th, area) {
-  const u = area.u1 - 2.15, h = area.h0 + 0.9;
+  const u = area.u1 - 2.45, h = area.h0 + 0.9;
   let s = '';
   for (let i = 0; i < 4; i++) s += el('rect', { x: F.X(u + i * 0.25), y: F.Y(h) - 7, width: F.L(0.25), height: 7, fill: i % 2 ? th.bg : th.ink, stroke: th.ink, 'stroke-width': 1 });
   s += text(F.X(u), F.Y(h) + 19, '0', { size: 12, fill: th.soft });
@@ -471,7 +471,9 @@ function stepContent(F, th, k, area = MAIN) {
   let s = gridLayer(F, th, area, { keys: k === 1, accentAxes: k === 1 });
   if (k === 1) {
     s += el('rect', { x: F.X(bb.x0), y: F.Y(bb.y1), width: F.L(bb.x1 - bb.x0), height: F.L(bb.y1), fill: 'none', stroke: th.accent, 'stroke-width': 2, 'stroke-dasharray': '10 6' });
-    s += dimsLayer(F, th, area, { chains: ['W', 'H'], marks: false });
+    s += chainLayer(F, th, { ...C.chains.find((c) => c.id === 'W'), at: -1.2 });
+    s += chainLayer(F, th, { ...C.chains.find((c) => c.id === 'H'), at: bb.x1 + 1.0 });
+    s += moduleLegend(F, th, area) + scaleBar(F, th, area);
     return s;
   }
   if (k === 2) s += el('path', { d: silhouette(F, C, false), fill: th.grayLight });
