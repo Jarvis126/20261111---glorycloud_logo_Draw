@@ -2,7 +2,7 @@
 // 用法：node scripts/build.mjs
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as esbuild from 'esbuild';
 import { analyze } from './analyze.mjs';
 import { buildModel, PARAMS } from '../src/model.js';
@@ -84,4 +84,4 @@ async function buildAnimation({ quiet, fav }) {
   if (!quiet) console.log(`dist/animation/index.html  ${(html.length / 1024).toFixed(0)} KB`);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await build();
+if (import.meta.url === pathToFileURL(process.argv[1]).href) await build();

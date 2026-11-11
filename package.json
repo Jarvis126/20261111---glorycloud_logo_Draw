@@ -17,7 +17,8 @@
     "dev": "node scripts/dev.mjs",
     "analyze": "node scripts/analyze.mjs",
     "check": "node scripts/fit.mjs",
-    "video": "node scripts/render-video.mjs"
+    "video": "node scripts/render-video.mjs",
+    "package": "node scripts/package-animation.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.25.0",

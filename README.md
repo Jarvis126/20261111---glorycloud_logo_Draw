@@ -28,6 +28,7 @@
 | `animation/index.html` | Logo 辅助线生长动画（网页嵌入版，单文件），支持播放 / 暂停、拖动进度、循环、全屏，可在浏览器内导出 MP4 |
 | `animation/glorycloud-logo-growth-4k-30fps.mp4` | 现成成片：3840 × 2160 · 30fps · 10 秒 · 无声 |
 | `animation/glorycloud-logo-growth-1080p-60fps.mp4` | 现成成片：1920 × 1080 · 60fps · 10 秒 · 无声 |
+| `glorycloud-logo-growth-animation.zip` | 动画独立包：解压得到「光络云 Logo 生长动画」文件夹（播放器、两个成片、可独立构建的源码与说明） |
 
 PNG 均为 2 倍分辨率。SVG 只使用 `path / circle / line / rect / text / clipPath`，圆弧写成不超过 90° 的 `A` 指令，可以直接在 Figma 和 Illustrator 中编辑。
 
@@ -79,6 +80,7 @@ npm install
 npm run build    # 生成 dist/index.html
 npm run export   # 生成 dist/ 下的全部独立 SVG / PNG（需要本机 Chrome，可用 CHROME_PATH 指定路径）
 npm run video    # 渲染 dist/animation/ 下的 4K 30fps 与 1080p 60fps 成片（需要 Chrome 与 ffmpeg）
+npm run package  # 打包动画独立包 dist/glorycloud-logo-growth-animation.zip（需先 npm run video）
 npm run dev      # 本地预览 http://127.0.0.1:4317，修改 src/ 后自动重建
 npm run check    # 检查轮廓闭合与相切，并输出与原稿的分段偏差
 ```
@@ -104,7 +106,8 @@ src/
   deviation.js     原稿与重建轮廓的配准和偏差
   app.js / app.css / index.html   交互网页
   anim/            Logo 生长动画：scene.js（场景与时间轴）、easing.js（贝塞尔缓动）、player.js（播放器）、export.js（浏览器内 MP4 导出）
-scripts/           build / export / video / dev / analyze / fit（check）
+scripts/           build / export / video / package / dev / analyze / fit（check）
+packaging/         动画独立包的说明、package.json 与构建 / 渲染脚本模板
 tools/             原稿轮廓提取脚本与 Python 依赖
 data/              原稿轮廓与分析结果
 dist/              交付文件（由 npm run build / export 生成）

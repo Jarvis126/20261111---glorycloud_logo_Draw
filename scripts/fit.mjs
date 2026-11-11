@@ -1,3 +1,4 @@
+import { pathToFileURL } from 'node:url';
 // 参数评估：检查轮廓闭合与相切，拟合与原稿的对齐变换，输出分区偏差。
 import fs from 'node:fs';
 import { buildModel, PARAMS } from '../src/model.js';
@@ -31,4 +32,4 @@ export function evaluate(params = PARAMS, { verbose = true, T = null } = {}) {
   return { model, T: Tf, all, dv };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) evaluate();
+if (import.meta.url === pathToFileURL(process.argv[1]).href) evaluate();

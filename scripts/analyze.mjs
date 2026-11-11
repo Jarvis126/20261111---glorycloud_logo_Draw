@@ -1,3 +1,4 @@
+import { pathToFileURL } from 'node:url';
 // 原稿测量与偏差分析 → data/analysis.json
 // 用法：node scripts/analyze.mjs
 import fs from 'node:fs';
@@ -160,7 +161,7 @@ export function analyze() {
   };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const a = analyze();
   const { px, ...data } = a;
   fs.writeFileSync(new URL('data/analysis.json', root), JSON.stringify(data, (k, v) => (typeof v === 'number' ? +v.toFixed(5) : v), 1));

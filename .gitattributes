@@ -3,3 +3,5 @@ dist/** linguist-generated=true
 data/** linguist-generated=true
 *.png binary
 *.jpg binary
+*.zip binary
+*.mp4 binary
