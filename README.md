@@ -25,8 +25,28 @@
 | `construction-dark.svg / .png` | 暗色展示 |
 | `board.svg / .png` | 展示板：左侧构建图，右侧成品、色值与规格 |
 | `steps.svg / .png` | 分步合集：6 个构建步骤，每步一句说明 |
+| `animation/index.html` | Logo 辅助线生长动画（网页嵌入版，单文件），支持播放 / 暂停、拖动进度、循环、全屏，可在浏览器内导出 MP4 |
+| `animation/glorycloud-logo-growth-4k-30fps.mp4` | 现成成片：3840 × 2160 · 30fps · 10 秒 · 无声 |
+| `animation/glorycloud-logo-growth-1080p-60fps.mp4` | 现成成片：1920 × 1080 · 60fps · 10 秒 · 无声 |
 
 PNG 均为 2 倍分辨率。SVG 只使用 `path / circle / line / rect / text / clipPath`，圆弧写成不超过 90° 的 `A` 指令，可以直接在 Figma 和 Illustrator 中编辑。
+
+## Logo 生长动画（展会宣传片结尾用）
+
+16:9、浅底网格、无文字、无声，总长 10 秒：网格展开 → 三个 φ6x 圆成形 → 内圆与起笔收笔弧 → G 的构建圆 → 沿辅助线描出轮廓 → 品牌色顺着笔画生长 → 辅助线退场 → 成品停留约 2 秒。动画里的每个圆、每条切线都取自 `src/model.js` 的同一套参数，最后一帧就是标准 Logo。
+
+- **播放**：双击 `dist/animation/index.html`。空格播放 / 暂停，← → 逐 0.1 秒（按住 Shift 为 1 秒），L 循环，F 全屏。
+- **导出视频**：点"导出视频"，选择 1920 × 1080 或 3840 × 2160、25 / 30 / 60fps，浏览器本地逐帧渲染并编码为 H.264 MP4（BT.709 标准范围，与离线成片同一规格），不上传任何数据。需要新版 Chrome、Edge 或 Safari 16.4 以上。
+- **嵌入网页**：
+
+```html
+<iframe src="animation/index.html?autoplay=1&loop=1&controls=0"
+        style="width:100%;aspect-ratio:16/9;border:0" allow="fullscreen" title="光络云 Logo 生长动画"></iframe>
+```
+
+  参数：`autoplay=1` 自动播放（默认开启）、`loop=1` 循环、`controls=0` 隐藏控制条（适合展会大屏全屏循环）、`t=秒数` 从指定时间开始。
+
+- **重新渲染成片**：`npm run video`（需要本机 Chrome 与 ffmpeg），在无头浏览器中逐帧截取 4K 画面后用 x264 编码。
 
 ## 网页功能
 
@@ -58,6 +78,7 @@ PNG 均为 2 倍分辨率。SVG 只使用 `path / circle / line / rect / text / 
 npm install
 npm run build    # 生成 dist/index.html
 npm run export   # 生成 dist/ 下的全部独立 SVG / PNG（需要本机 Chrome，可用 CHROME_PATH 指定路径）
+npm run video    # 渲染 dist/animation/ 下的 4K 30fps 与 1080p 60fps 成片（需要 Chrome 与 ffmpeg）
 npm run dev      # 本地预览 http://127.0.0.1:4317，修改 src/ 后自动重建
 npm run check    # 检查轮廓闭合与相切，并输出与原稿的分段偏差
 ```
@@ -82,7 +103,8 @@ src/
   analysis.js      原稿逐段拟合、线宽与间隙测量
   deviation.js     原稿与重建轮廓的配准和偏差
   app.js / app.css / index.html   交互网页
-scripts/           build / export / dev / analyze / fit（check）
+  anim/            Logo 生长动画：scene.js（场景与时间轴）、easing.js（贝塞尔缓动）、player.js（播放器）、export.js（浏览器内 MP4 导出）
+scripts/           build / export / video / dev / analyze / fit（check）
 tools/             原稿轮廓提取脚本与 Python 依赖
 data/              原稿轮廓与分析结果
 dist/              交付文件（由 npm run build / export 生成）

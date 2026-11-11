@@ -92,6 +92,7 @@ button { cursor: pointer; }
 }
 .btn:hover { background: #f6f8f9; }
 .btn.primary { background: var(--text); border-color: var(--text); color: #fff; }
+a.btn { text-decoration: none; color: var(--text); }
 .btn.primary:hover { background: #33434d; }
 .btn.small { height: 30px; padding: 0 10px; font-size: 12.5px; border-radius: 8px; }
 .btn[disabled] { opacity: 0.45; cursor: not-allowed; }
@@ -302,7 +303,7 @@ table.kv td small { display: block; font-weight: 400; color: var(--faint); margi
   .brand p { display: none; }
   .views { order: 3; width: 100%; margin: 0; }
   .views button { flex: 1; padding: 7px 8px; }
-  #btn-download { margin-left: auto; }
+  #btn-anim { margin-left: auto; }
   .layout { display: block; height: auto; }
   .stage { height: auto; }
   .viewport { flex: none; aspect-ratio: var(--ar, 1.6); min-height: 300px; max-height: 70vh; max-height: 70dvh; }

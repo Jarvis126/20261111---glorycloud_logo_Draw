@@ -58,7 +58,30 @@ export async function build({ quiet = false } = {}) {
   fs.mkdirSync(rel('dist'), { recursive: true });
   fs.writeFileSync(rel('dist/index.html'), html);
   if (!quiet) console.log(`dist/index.html  ${(html.length / 1024).toFixed(0)} KB`);
+  await buildAnimation({ quiet, fav });
   return html;
+}
+
+export const PREBUILT = [
+  { file: 'glorycloud-logo-growth-4k-30fps.mp4', name: '光络云-Logo生长动画-4K-30fps.mp4', label: '4K（3840 × 2160）· 30fps', w: 3840, h: 2160, fps: 30 },
+  { file: 'glorycloud-logo-growth-1080p-60fps.mp4', name: '光络云-Logo生长动画-1080p-60fps.mp4', label: '1080p（1920 × 1080）· 60fps', w: 1920, h: 1080, fps: 60 },
+];
+
+/** Logo 生长动画：dist/animation/index.html（单文件，可直接打开或嵌入） */
+async function buildAnimation({ quiet, fav }) {
+  const js = await esbuild.build({
+    entryPoints: [rel('src/anim/player.js')], bundle: true, format: 'iife', minify: true, target: ['es2020'], write: false, charset: 'utf8', legalComments: 'none',
+  });
+  const css = await esbuild.transform(fs.readFileSync(rel('src/anim/player.css'), 'utf8'), { loader: 'css', minify: true });
+  const data = { prebuilt: PREBUILT.map(({ file, name, label }) => ({ file, name, label })) };
+  const html = fs.readFileSync(rel('src/anim/index.html'), 'utf8')
+    .replace('__FAVICON__', () => fav)
+    .replace('__CSS__', () => css.code.trim())
+    .replace('__DATA__', () => JSON.stringify(data).replace(/</g, '\\u003c'))
+    .replace('__JS__', () => js.outputFiles[0].text.trim().replace(/<\/script/gi, '<\\/script'));
+  fs.mkdirSync(rel('dist/animation'), { recursive: true });
+  fs.writeFileSync(rel('dist/animation/index.html'), html);
+  if (!quiet) console.log(`dist/animation/index.html  ${(html.length / 1024).toFixed(0)} KB`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) await build();
